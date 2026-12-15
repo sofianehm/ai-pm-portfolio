@@ -9,7 +9,7 @@ load_dotenv()
 client = Anthropic()
 
 # Insurance claim example
-insurance_claim = "Sinistre du 29/11/2026 (contrat n°987654321) : en revenant au parking du centre commercial, j'ai trouvé la vitre conducteur de ma voiture cassée. Rien n'a été volé, mais l'autoradio a été arraché à moitié et la portière est rayée."
+insurance_claim = "Sinistre du 29/11/2026 (contrat n°98764321) : en revenant au parking du centre commercial, j'ai trouvé la vitre conducteur de ma voiture cassée. Rien n'a été volé, mais l'autoradio a été arraché à moitié et la portière est rayée."
 
 # LLM Responses Storage
 responses = []
