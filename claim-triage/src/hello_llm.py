@@ -36,12 +36,15 @@ for i in range(5):
     usage_cost = (response.usage.output_tokens * price_output + response.usage.input_tokens * price_input) / 1000000  # in dollars
 
     print(f"""
+    "stop reason": {response.stop_reason}
+    """)
+
+    print(f"""
     "response": {response.content[-1].text},
     "input tokens used": {response.usage.input_tokens},
     "output tokens used": {response.usage.output_tokens},
     "usage cost": {usage_cost:.6f},
     "latency": {latency:.2f}
-    "stop reason": {response.stop_reason}
     """)
     
     # Store response and metrics
