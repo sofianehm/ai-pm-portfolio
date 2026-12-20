@@ -23,7 +23,7 @@ Opening takes 25 min. Settlement takes 30 days, including 11 waiting for documen
 | Route | 2 min | Rule: internal "simple claim" definition | Never at opening |
 | Follow up | 5 min | LLM lists documents provided; rule compares them with those required | Automatic request for straight-through claims only; otherwise proposed to the handler |
 
-Straight-through means no trigger fired. Personal data stays in the EU.
+A claim is straight-through when it is opened with no handler review. Settlement still needs a handler. Personal data stays in the EU.
 
 ## Out of scope
 - Automatic settlement: the claims system requires a handler's approval (9 months to lift).
@@ -38,12 +38,12 @@ Test set: 60 synthetic claims labelled with rules agreed with handlers, run on e
 
 | Metric | Target | Human baseline |
 | --- | --- | --- |
-| Straight-through rate | ≥ 40% | 0% |
+| Straight-through rate, emails and letters | ≥ 40% (provisional; confirmed after the first evaluation, step 4) | 0% |
 | Straight-through claims with no field error | ≥ 96% | 95.5% |
 | Type / amount / date accuracy | ≥ 98.0 / 98.7 / 98.8% | Same |
 | Wrong contract, straight-through claims | 0 | 0.7% |
 
-**Stop** if the straight-through rate stays below 33%: the gain (rate × €275,000) would not repay the €180,000 budget within two years.
+**Stop** if the straight-through rate stays below 33%: the gain (rate × €275,000 reading and entry only) would not repay the €180,000 budget within two years of use (assumption, to be confirmed with the sponsor).
 
 60 cases cannot prove a one-point difference; step 5 sizes the pilot sample.
 
