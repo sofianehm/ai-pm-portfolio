@@ -43,9 +43,9 @@ Test set: 60 synthetic claims labelled with rules agreed with handlers, includin
 | Straight-through rate | Above the stop threshold; target set from the gate 0 ceiling | 0% |
 | Claims with no field error | ≥ handlers on the same claims | Audit re-cut to claims with no review trigger, then claim by claim in shadow mode |
 | Type / amount / date accuracy | ≥ handlers on the same claims | Same |
-| Wrong contract | Below handlers on the same claims, with a bound proven on a sample sized at step 5 | Same (0.7% on all claims) |
-| Claims created in error (non-claim, duplicate) | Rate set at step 5 | – |
-| Fraud alerts per 1,000 claims | No drop beyond chance vs a random share of straight-through-eligible claims still opened by handlers (working assumption: 10%; size and alert level set at step 5), same period | Holdout |
+| Wrong contract | Below handlers on the same claims, with a bound proven on a sample sized before the shadow pilot | Same (0.7% on all claims) |
+| Claims created in error (non-claim, duplicate) | Maximum rate set before the shadow pilot | – |
+| Fraud alerts per 1,000 claims | No drop beyond chance vs a random share of straight-through-eligible claims still opened by handlers (working assumption: 10%; size and alert level set before the shadow pilot), same period | Holdout |
 
 ## Go/no-go gates
 **Value assumptions, to confirm with the sponsor.** Payback within 2 years of launch, i.e. 1.5 years of use: €120,000 a year. Temp staff alone (€60,000) is not enough, so the hire must be avoided (€70,000, 1,667 h), plus €50,000 of temp staff and overtime (794 h at an assumed €63/h): 2,461 hours. A straight-through email saves 15 min (reading and entry) to 29 min (whole opening), so the stop threshold on emails is 52% to 27%. Gate 0 measures the minutes; the threshold is computed with and without letters. Not yet counted: year-2 running cost (API, maintenance, holdout ≈ €10,000) and peaks, where water damage passes straight-through less often.
@@ -53,11 +53,11 @@ Test set: 60 synthetic claims labelled with rules agreed with handlers, includin
 | Gate | When | Stop if |
 | --- | --- | --- |
 | 0 | Before any build: handlers tag 200 recent claims against the review triggers and time each step | Ceiling (share with no trigger) below the threshold |
-| 1 | Step 4: synthetic results weighted by the real difficulty mix | Estimated rate below the threshold |
+| 1 | Offline evaluation: synthetic results weighted by the real difficulty mix | Estimated rate below the threshold |
 | 2 | Shadow-mode pilot on real claims | Rate below the threshold, or more errors than handlers on the same claims |
 | 3 | Production | Fraud alerts per 1,000 claims drop vs the holdout |
 
-A wrong contract in production triggers the kill switch: straight-through pauses, all claims go back to handlers, the DPO assesses notification, and the case joins the test set before restart. 60 cases cannot prove a one-point difference; step 5 sizes the pilot sample.
+A wrong contract in production triggers the kill switch: straight-through pauses, all claims go back to handlers, the DPO assesses notification, and the case joins the test set before restart. 60 cases cannot prove a one-point difference; the sample is sized before the shadow pilot.
 
 ## Risks
 | Risk | Who pays | Mitigation |
