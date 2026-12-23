@@ -45,7 +45,7 @@ Test set: 60 synthetic claims labelled with rules agreed with handlers, includin
 | Type / amount / date accuracy | ≥ handlers on the same claims | Same |
 | Wrong contract | Below handlers on the same claims, with a bound proven on a sample sized at step 5 | Same (0.7% on all claims) |
 | Claims created in error (non-claim, duplicate) | Rate set at step 5 | – |
-| Fraud alerts per 1,000 claims | No drop vs a random holdout still opened by handlers (10%, size checked at step 5), same period | Holdout |
+| Fraud alerts per 1,000 claims | No drop beyond chance vs a random share of straight-through-eligible claims still opened by handlers (working assumption: 10%; size and alert level set at step 5), same period | Holdout |
 
 ## Go/no-go gates
 **Value assumptions, to confirm with the sponsor.** Payback within 2 years of launch, i.e. 1.5 years of use: €120,000 a year. Temp staff alone (€60,000) is not enough, so the hire must be avoided (€70,000, 1,667 h), plus €50,000 of temp staff and overtime (794 h at an assumed €63/h): 2,461 hours. A straight-through email saves 15 min (reading and entry) to 29 min (whole opening), so the stop threshold on emails is 52% to 27%. Gate 0 measures the minutes; the threshold is computed with and without letters. Not yet counted: year-2 running cost (API, maintenance, holdout ≈ €10,000) and peaks, where water damage passes straight-through less often.
