@@ -19,7 +19,7 @@ Orvanne receives 25,000 home and motor claims a year by email (19,000) or scanne
 | Step | Today | V1 | Handler reviews when |
 | --- | --- | --- | --- |
 | Sort | Part of reading | Rule: replies and emails with a claim reference go to the current queue. The extraction call also flags new claims (31,000 emails a year for 19,000 claims) | Not clearly a new claim: current queue, as today |
-| Read and enter | 15 min (email), 18 (letter) | LLM extracts the fields. An approximate amount is kept as provisional and flagged "amount to confirm" | Required field missing; two claims in one message; date in the future or after declaration; ambiguous type |
+| Read and enter | 15 min (email), 18 (letter) | LLM extracts the fields. An approximate or missing amount is flagged "amount to confirm" | Required field missing (name, type, date of loss or location); two claims in one message; date in the future or after declaration; ambiguous type |
 | Link | 3 min | Rule: contract number checked against the name, else a match score; sender's email checked against the contract's | Name or email mismatch; score below threshold; tie |
 | Create | – | Code checks for a duplicate (same contract, date of loss, type), then creates the claim via API | Probable duplicate; never archived automatically |
 | Verify | 4 min | Rule: coverage, deductible, deadline. With a flagged amount, the deductible check waits for the quote or invoice | Any refusal |
