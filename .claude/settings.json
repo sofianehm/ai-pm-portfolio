@@ -1,0 +1,7 @@
+{
+  "disableClaudeAiConnectors": true,
+  "permissions": {
+    "defaultMode": "default",
+    "deny": ["Read(.env)"]
+  }
+}
