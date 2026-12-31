@@ -19,5 +19,5 @@ def yearly_cost(cost_per_call, calls_per_year):
     return cost_per_call * calls_per_year
 
 
-print(yearly_cost(call_cost(900, 200, 0.10, 0.50), 31000))
-print(yearly_cost(call_cost(900, 200, 2, 10), 31000))
+# print(yearly_cost(call_cost(900, 200, 0.10, 0.50), 31000))
+# print(yearly_cost(call_cost(900, 200, 2, 10), 31000))
