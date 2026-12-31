@@ -1,7 +1,6 @@
-from dataclasses import dataclass
+from pydantic import BaseModel
 
-@dataclass
-class CallRecord:
+class CallRecord(BaseModel):
     message_id: str
     model: str
     prompt_version: str
@@ -13,4 +12,4 @@ class CallRecord:
     response: str
 
 C01 = CallRecord(message_id="C01", model="claude-haiku-5-5", prompt_version="v1", input_tokens=900, output_tokens=200, cost=0.00019, latency=0.1, stop_reason="max_tokens", response="Hello, how can I help you?")
-# print(C01.cost)   # C01
+print(C01.cost)   # C01
